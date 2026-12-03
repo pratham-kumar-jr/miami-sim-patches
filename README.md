@@ -120,9 +120,12 @@ for its Time of Day menu). `python3 patches/time-buttons/build.py` assembles it 
 lines; they match the XML in that folder byte for byte.
 
 Don't use it with:
-- **VI-Patch's payload with Custom radio on**: its radio code is placed at the same address
-  ([VI-Patch #115](https://github.com/ZiZc3/VI-Patch/issues/115)), and its next/previous song keys are the same buttons.
-- Another patch that uses `0x0936a600` or `0x0191bf2c`. `merge_xml.py` tells you.
+- **VI-Patch's payload** (`vi-patch.elf`): the payload hooks the same per-frame site `0x0191bf2c` for its Weather /
+  Time of Day menu (which does the same job), and its Custom radio uses L3 + D-pad Right / Left for next / previous song.
+  VI-Patch's XML in PS Patch System is fine.
+- **LPZ Framegen**: v1.2.1 reserves `0x0936a600`–`0x0936bc00` for its own code and doesn't start if another patch is
+  there ([VI-Patch #115](https://github.com/ZiZc3/VI-Patch/issues/115)). This patch's code is at `0x0936a600`.
+- Another patch that uses `0x0936a600`–`0x0936a6cd` or `0x0191bf2c`–`0x0191bf31`. `merge_xml.py` tells you.
 
 ## `merge_xml.py`
 
