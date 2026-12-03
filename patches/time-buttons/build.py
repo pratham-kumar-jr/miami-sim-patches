@@ -11,7 +11,7 @@ import sys
 import tempfile
 
 here = os.path.dirname(os.path.abspath(__file__))
-ORG = 0x0936A600    # code cave (free space in the game's executable)
+ORG = 0x0936A270    # code cave: zero padding at the end of the game's code, below LPZ Framegen's area (v1.2)
 HOOK = 0x0191BF2C   # per-frame site, patched to `jmp ORG; nop`
 
 src = os.path.join(here, sys.argv[1] if len(sys.argv) > 1 else "timebtn.s")

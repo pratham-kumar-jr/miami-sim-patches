@@ -1,3 +1,6 @@
 __pycache__/
+# your own PPSA38500.xml (VI-Patch) stays out of the repo; the patch files in patches/ are ours
 *.xml
+!patches/**/*.xml
+*.bak
 .DS_Store

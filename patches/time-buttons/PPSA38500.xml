@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <TitleID>
+    <ID>PPSA38500</ID>
+  </TitleID>
+  <Metadata Title="Grand Theft Auto VI" Name="Time buttons (L3 + D-pad Right/Left)" Note="Hold L3 and press D-pad Right: clock +2 hours. Hold L3 and press D-pad Left: clock -2 hours. Counted from the last hour these buttons set (the first press counts from 12:00). Time keeps running. Uses the VI-Patch payload's own clock call. Tested on the console: works. v1.2: code moved to 0x936a270 so LPZ Framegen can start." Author="ZiZc3 (clock call), XML port" PatchVer="1.2" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x0936a270" Value="9c505152565741504151415241535341548b0dd9930f0531d289c825002200003d00220000750383ca0189c825008200003d00820000750383ca020fb6058edc8505881588dc8505f7d021c24189d441f6c403745d8b0581dc850585c07505b80d000000ffc841f6c401740383c00241f6c402740383e80283c01831d2b918000000f7f189d38d420189054ddc8505488d3dcae2f001e8456d09f789df31f631d2e8ba0c41fc488d3db3e2f001e8de6c09f7415c5b415b415a415941585f5e5a59589d0f84fc245bf8e9f41b5bf8" />
+      <Line Type="bytes" Address="0x0191bf2c" Value="e93fe3a40790" />
+    </PatchList>
+  </Metadata>
+</Patch>

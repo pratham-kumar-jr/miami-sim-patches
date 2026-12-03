@@ -107,6 +107,8 @@ five places. For example, for R3 + D-pad Right → L3 + X, replace `00240000` wi
 - It counts from the last hour these buttons set (the first press counts from 12:00, so 14:00 or 10:00). Time
   keeps running afterwards.
 - Tested on the console: works (game version 01.002.001).
+- **v1.2** moved the code to `0x0936a270` so that [LPZ Framegen](https://github.com/Lilpez/LPZ-Framegen) can start
+  (it needs `0x0936a600`–`0x0936c000` to itself). The code is the same; the new address is built from the same source.
 
 Add it to your XML with [`merge_xml.py`](#merge_xmlpy):
 
@@ -114,18 +116,20 @@ Add it to your XML with [`merge_xml.py`](#merge_xmlpy):
 python3 merge_xml.py PPSA38500.xml patches/time-buttons/PPSA38500.xml
 ```
 
-How it is made: [`timebtn.s`](patches/time-buttons/timebtn.s) is the code (a cave at `0x0936a600`, hooked from the
+How it is made: [`timebtn.s`](patches/time-buttons/timebtn.s) is the code (a cave at `0x0936a270`, in zero padding at
+the end of the game's code, hooked from the
 per-frame site `0x0191bf2c`, calling the game's own set-clock function at `0x0577afd0`, which VI-Patch's payload uses
 for its Time of Day menu). `python3 patches/time-buttons/build.py` assembles it with clang and prints the two XML
 lines; they match the XML in that folder byte for byte.
 
 Don't use it with:
 - **VI-Patch's payload** (`vi-patch.elf`): the payload hooks the same per-frame site `0x0191bf2c` for its Weather /
-  Time of Day menu (which does the same job), and its Custom radio uses L3 + D-pad Right / Left for next / previous song.
-  VI-Patch's XML in PS Patch System is fine.
-- **LPZ Framegen**: v1.2.1 reserves `0x0936a600`–`0x0936bc00` for its own code and doesn't start if another patch is
-  there ([VI-Patch #115](https://github.com/ZiZc3/VI-Patch/issues/115)). This patch's code is at `0x0936a600`.
-- Another patch that uses `0x0936a600`–`0x0936a6cd` or `0x0191bf2c`–`0x0191bf31`. `merge_xml.py` tells you.
+  Time of Day menu (which does the same job), its FOV code uses `0x0936a270`, and its Custom radio uses L3 + D-pad
+  Right / Left for next / previous song. VI-Patch's XML in PS Patch System is fine.
+- Another patch that uses `0x0936a270`–`0x0936a33d` or `0x0191bf2c`–`0x0191bf31`. `merge_xml.py` tells you.
+
+Works with LPZ Framegen v1.3.1 from v1.2 of this patch (before that, LPZ refused to start:
+[VI-Patch #115](https://github.com/ZiZc3/VI-Patch/issues/115)).
 
 ## `merge_xml.py`
 

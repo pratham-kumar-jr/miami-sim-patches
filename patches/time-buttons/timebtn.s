@@ -11,7 +11,7 @@
 .intel_syntax noprefix
 .text
 start:
-.set ORG,      0x0936a600
+.set ORG,      0x0936a270
 .set PAD,      start + (0x0E463660 - ORG)   # buttons held
 .set LAST,     start + (0x0EBC7F40 - ORG)   # bss: combos held last frame (bits 0-3)
 .set TD_HOUR,  start + (0x0EBC7F4C - ORG)   # bss: last hour set by the buttons + 1 (0 = none)
